@@ -23,7 +23,7 @@ time_warning_text = "🚨 HÔM NAY LÀ NGÀY CUỐI CÙNG CHỐT SỐ THÁNG!" i
 time_color = "#d32f2f" if remaining_days == 0 else "#e65100"
 
 # --- 📊 ĐỌC DATA TỰ ĐỘNG TỪ GOOGLE SHEETS ---
-GOOGLE_SHEET_URL = "https://docs.google.com/spreadsheets/d/1jDeehUfAtHBitdM4BpqKV-5VSzdJdsDYoWPZvG-1Gb4/edit?usp=sharing"
+GOOGLE_SHEET_URL = "https://docs.google.com/spreadsheets/d/1Yvr1gwgJeugx7P9i1UGkhwnmX0LErPTU/edit?usp=sharing&ouid=115367200602617151325&rtpof=true&sd=true"
 
 df_sheet = pd.DataFrame()
 
