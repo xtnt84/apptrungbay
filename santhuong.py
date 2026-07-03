@@ -48,7 +48,8 @@ except Exception as e:
 
 # --- GIAO DIỆN CHÍNH & BỘ LỌC ĐA CẤP ---
 st.subheader("🎯 TRỢ LÝ SỐ SĂN THƯỞNG LŨY TIẾN")
-st.caption(f"👤 Tuyến: {st.session_state.user_name} | 📅 Kỳ báo cáo: Tháng {current_month}/{current_year}")
+# Đã xóa biến st.session_state.user_name ở dòng dưới và thay bằng "Bán hàng" mặc định
+st.caption(f"👤 Tuyến: Bán hàng | 📅 Kỳ báo cáo: Tháng {current_month}/{current_year}")
 
 store_data = {"luy_ke": 0, "mocs": [0]*5, "tiens": [0]*5}
 selected_store = "[Tùy chỉnh nhập tay bên dưới]"
@@ -147,21 +148,18 @@ gap_to_next = (next_moc - total_revenue) if next_moc else 0
 reward_diff = (next_reward - after_reward) if next_reward else 0
 effective_discount = (after_reward / today_order_value * 100) if (today_order_value > 0 and after_reward > 0) else 0.0
 
-# --- 📋 KHỐI 1: BẢNG CƠ CẤU MỐC THƯỞNG GỌN NHẸ (Thay bằng st.dataframe - Không bao giờ lỗi) ---
+# --- 📋 KHỐI 1: BẢNG CƠ CẤU MỐC THƯỞNG GỌN NHẸ ---
 st.markdown("<div class='section-title'>📋 Bảng cơ cấu mốc thưởng áp dụng cho Shop:</div>", unsafe_allow_html=True)
 
-# Tạo dữ liệu bảng thuần túy dưới dạng Dataframe
 df_mocs_display = pd.DataFrame({
     "Bậc": [f"Mốc {i+1}" for i in range(5)],
     "Doanh số": mocs,
     "Tiền thưởng": tiens
 })
 
-# Đánh dấu thêm mục tiêu nếu có mốc tiếp theo
 if next_level and next_level <= 5:
     df_mocs_display.iloc[next_level-1, 0] = f"🎯 Mốc {next_level}"
 
-# Hiển thị bảng nhỏ xinh bằng tính năng gốc của Streamlit, tự động căn lề và định dạng số phân tách hàng nghìn
 st.dataframe(
     df_mocs_display,
     column_config={
@@ -183,7 +181,7 @@ st.progress(pct_progress)
 # Khung đòn bẩy tính toán động
 kich_cau_html = ""
 if next_level:
-    kich_cau_html = f"""
+    kich_cau_html = f'''
     <div style="background-color: #fffde7; border: 1px solid #fff59d; border-radius: 6px; padding: 6px; margin-top: 6px;">
         <div style="color: #f57f17; font-weight: bold; text-align: center; margin-bottom: 4px; font-size: 0.8rem;">🚀 CHIÊU KÍCH ĐƠN: LÊN MỐC {next_level}</div>
         <table style="width:100%; font-size: 0.75rem; border-collapse: collapse;">
@@ -191,7 +189,7 @@ if next_level:
             <tr><td style="color:#555; padding: 2px 0; border: none;">🎁 Tiền thưởng tăng thêm:</td><td style="text-align: right; font-weight: bold; color: #2e7d32; padding: 2px 0; border: none;">+{reward_diff:,.0f} Đ (Tổng nhận: {next_reward:,.0f} Đ)</td></tr>
         </table>
     </div>
-    """
+    '''
 else:
     kich_cau_html = """
     <div style="background-color: #e3f2fd; color: #0d47a1; border: 1px solid #90caf9; border-radius: 6px; padding: 5px; text-align: center; font-weight: bold; font-size: 0.75rem; margin-top: 6px;">
@@ -200,7 +198,7 @@ else:
     """
 
 if after_reward == 0:
-    status_html = f"""
+    status_html = f'''
     <div style="background-color: #fff3e0; border: 1px solid #ffe0b2; border-radius: 8px; padding: 10px; font-family: sans-serif; font-size: 0.8rem; line-height: 1.5;">
         <div style="text-align: center; font-weight: bold; color: {time_color}; font-size: 0.9rem; margin-bottom: 6px; background-color: #ffeb3b; padding: 4px; border-radius: 4px;">{time_warning_text}</div>
         <div style="text-align: center; font-weight: bold; color: #d32f2f; font-size: 0.8rem; margin-bottom: 6px;">⚠️ ĐƠN HÀNG CHƯA ĐỦ ĐỂ ĐẠT MỐC THƯỞNG NÀO</div>
@@ -210,9 +208,9 @@ if after_reward == 0:
             <tr><td style="padding: 3px 0; color: #666; font-size: 0.78rem; border: none;">🎁 Tiền thưởng mốc 1:</td><td style="text-align: right; color: #2e7d32; font-weight: bold; font-size: 0.78rem; border: none;">+{tiens[0]:,.0f} Đ</td></tr>
         </table>
     </div>
-    """
+    '''
 else:
-    status_html = f"""
+    status_html = f'''
     <div style="background-color: #e8f5e9; border: 1px solid #c8e6c9; border-radius: 8px; padding: 10px; font-family: sans-serif; font-size: 0.8rem; line-height: 1.5;">
         <div style="text-align: center; font-weight: bold; color: #1b5e20; font-size: 0.9rem; margin-bottom: 6px; background-color: #c8e6c9; padding: 4px; border-radius: 4px;">🎉 ĐÃ KHÓA THÀNH CÔNG MỐC THƯỞNG {after_level}</div>
         <table style="width:100%; border-collapse: collapse; margin-bottom: 4px;">
@@ -225,12 +223,6 @@ else:
         </div>
         {kich_cau_html}
     </div>
-    """
+    '''
 
 st.markdown(status_html, unsafe_allow_html=True)
-
-# 6. ĐĂNG XUẤT HỆ THỐNG
-st.write("")
-if st.button("Đăng xuất ✖️", use_container_width=True):
-    st.session_state.logged_in = False
-    st.rerun()
